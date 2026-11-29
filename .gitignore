@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.suo
+*.user
+.idea/**/workspace.xml
+.idea/**/shelf/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Rust
+target/
+**/*.rs.bk
+
+# C# / .NET
+C#/**/bin/
+C#/**/obj/
+C#/**/TestResults/
+*.nupkg
+
+# JavaScript / TypeScript
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.nuxt/
+.output/
+.nitro/
+.cache/
+.vite/
+*.tsbuildinfo
+.eslintcache

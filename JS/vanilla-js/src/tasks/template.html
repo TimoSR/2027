@@ -1,0 +1,64 @@
+<article class="card tasks-card">
+  <div class="card-header">
+    <div class="card-title">
+      <h3>Shared Tasks</h3>
+      <span data-reference="pill" class="pill" data-state="loading" role="status">Connecting…</span>
+    </div>
+    <div data-reference="filters" class="task-filters" role="group" aria-label="Filter tasks">
+      <button class="button button-ghost button-small" type="button" data-filter="all" aria-pressed="true">
+        All
+      </button>
+      <button class="button button-ghost button-small" type="button" data-filter="active" aria-pressed="false">
+        Active
+      </button>
+      <button class="button button-ghost button-small" type="button" data-filter="done" aria-pressed="false">
+        Done
+      </button>
+    </div>
+  </div>
+  <p class="card-description">
+    Stored in SQLite with <code>bun:sqlite</code> and pushed to every open tab
+    over a WebSocket.
+  </p>
+
+  <form data-reference="form" class="task-form" novalidate>
+    <input
+      data-reference="input"
+      class="task-input"
+      type="text"
+      name="title"
+      placeholder="Add a task…"
+      aria-label="New task"
+      aria-describedby="task-error"
+      autocomplete="off"
+    />
+    <button class="button" type="submit">Add</button>
+  </form>
+  <!-- The id stays: the input points at this message with aria-describedby. -->
+  <p id="task-error" data-reference="error" class="task-error" role="alert" hidden></p>
+
+  <!-- data-scope: the rows inside are looked up one at a time, not with the rest of the card. -->
+  <ul data-reference="list" data-scope class="task-list"></ul>
+  <p data-reference="empty" class="task-empty" hidden></p>
+
+  <div class="task-footer">
+    <progress data-reference="progress" class="task-progress" value="0" max="1" aria-label="Tasks done"></progress>
+    <div class="task-summary muted">
+      <span data-reference="count"></span>
+      <span data-reference="viewers"></span>
+    </div>
+  </div>
+
+  <!-- One row of the list. Cloned and filled in by index.ts, so task titles are never parsed as HTML. -->
+  <template data-reference="rowTemplate">
+    <li data-reference="row" class="task">
+      <label class="task-label">
+        <input data-reference="toggle" class="task-toggle" type="checkbox" />
+        <span data-reference="title" class="task-title"></span>
+      </label>
+      <button data-reference="deleteButton" class="button button-link task-delete" type="button" data-action="delete">
+        ✕
+      </button>
+    </li>
+  </template>
+</article>

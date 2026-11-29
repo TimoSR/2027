@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-loading>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A zero-framework demo: plain HTML, CSS, and TypeScript served by Bun."
+    />
+    <title>Vanilla TS + Bun</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 10l7 12 7-12' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <script>
+      // Runs before first paint so the saved theme never flashes the wrong colors. The rest lives in src/theme.
+      (function () {
+        var savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem("theme");
+        } catch (error) {}
+        var prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        var isValid = savedTheme === "dark" || savedTheme === "light";
+        document.documentElement.dataset.theme = isValid
+          ? savedTheme
+          : prefersDark
+            ? "dark"
+            : "light";
+      })();
+
+      // Safety net: if the app script never runs, show the page anyway.
+      setTimeout(function () {
+        delete document.documentElement.dataset.loading;
+      }, 2000);
+    </script>
+    <style>
+      /* The app removes data-loading once every card has its first data. See src/app.ts. */
+      html[data-loading] body {
+        visibility: hidden;
+      }
+    </style>
+    <noscript>
+      <style>
+        html[data-loading] body {
+          visibility: visible;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div data-mount="aquarium"></div>
+
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <span class="brand">Vanilla TS + Bun</span>
+        <div data-mount="theme"></div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!--
+        One grid of flat cells divided by hairlines. Each data-mount placeholder is replaced by
+        src/<module>/template.html when the module mounts.
+      -->
+      <div class="page-frame">
+        <section class="hero">
+          <h1>Fast, minimal web site hosted by Bun.</h1>
+          <p class="subtitle">
+            Plain HTML, CSS, and TypeScript modules served directly with
+            <code>Bun.serve()</code>, with SQLite and WebSockets from the same
+            runtime.
+          </p>
+          <pre class="hero-command"><code><span class="prompt">$ </span>bun run dev</code></pre>
+        </section>
+
+        <div data-mount="status"></div>
+
+        <section class="section-intro frame-wide">
+          <h2>State on both sides of the wire</h2>
+          <p class="subtitle">
+            A counter that lives in the browser, next to a task list that lives
+            in SQLite and stays in sync across tabs.
+          </p>
+        </section>
+
+        <div data-mount="counter"></div>
+
+        <div data-mount="tasks"></div>
+
+        <section class="section-intro frame-wide">
+          <h2>Motion and data</h2>
+          <p class="subtitle">
+            Animations and charts drawn on plain SVG, with every transition
+            driven by anime.js.
+          </p>
+        </section>
+
+        <div data-mount="motion"></div>
+
+        <div data-mount="charts"></div>
+      </div>
+    </main>
+
+    <script type="module" src="./src/app.ts"></script>
+  </body>
+</html>

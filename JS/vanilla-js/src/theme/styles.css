@@ -1,0 +1,35 @@
+/*
+ * Color tokens for both themes, plus the toggle button.
+ * Light mode is a neutral grey page with white wells; dark mode is a deep blue-black.
+ */
+:root {
+  color-scheme: light;
+  --background: #f1f1f3;
+  --surface: #ffffff;
+  --border: #dcdce1;
+  --text: #18181b;
+  --muted: #5d5d66;
+  --accent: #2563eb;
+  --button-background: #2563eb;
+  --button-background-hover: #1d4ed8;
+  --ok: #166534;
+  --danger: #b91c1c;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0b1120;
+  --surface: #111827;
+  --border: #1f2937;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --button-background: #2563eb;
+  --button-background-hover: #1d4ed8;
+  --ok: #4ade80;
+  --danger: #f87171;
+}
+
+.theme-toggle {
+  min-width: 7.5rem;
+}

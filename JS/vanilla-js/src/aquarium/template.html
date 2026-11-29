@@ -1,0 +1,18 @@
+<!-- The animation is decoration only: hidden from assistive technology, and it never receives clicks. -->
+<div data-reference="layer" class="aquarium-layer" aria-hidden="true"></div>
+
+<!-- Bottom-right corner. The menu opens upwards from the button. -->
+<div data-reference="picker" class="background-picker">
+  <ul data-reference="menu" class="background-menu" role="menu" aria-label="Background animation" hidden></ul>
+  <button
+    data-reference="pickerButton"
+    class="button button-ghost background-button"
+    type="button"
+    title="Background animation"
+    aria-haspopup="menu"
+    aria-expanded="false"
+  >
+    <strong data-reference="current"></strong>
+    <span class="background-caret" aria-hidden="true">▴</span>
+  </button>
+</div>

@@ -1,0 +1,176 @@
+/* One series per chart, so one colour. Checked against each theme's page background. */
+:root {
+  --chart-series: #257de0;
+}
+
+[data-theme="dark"] {
+  --chart-series: #338ced;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 3rem;
+  margin-top: 1rem;
+}
+
+/* Capped so the SVG, and the text inside it, is not scaled up past a comfortable reading size. */
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  max-width: 34rem;
+}
+
+.chart figcaption {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* The one number each chart adds up to, at headline size. The chart below is the detail. */
+.chart-headline {
+  margin-top: 0.4rem;
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart figcaption .muted {
+  font-size: 0.9rem;
+}
+
+.chart-plot {
+  position: relative;
+}
+
+.chart-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border-radius: 6px;
+}
+
+/* Axis text and values use the text colours, never the series colour. */
+.chart-tick {
+  fill: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-value {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-gridline,
+.chart-baseline,
+.chart-crosshair {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.chart-baseline,
+.chart-crosshair {
+  stroke: color-mix(in srgb, var(--muted) 55%, var(--border));
+}
+
+.chart-column {
+  fill: var(--chart-series);
+}
+
+.chart-hit {
+  fill: transparent;
+}
+
+.chart-band {
+  cursor: default;
+  outline: none;
+}
+
+.chart-band.is-active .chart-column {
+  fill: color-mix(in srgb, var(--chart-series) 78%, var(--text));
+}
+
+.chart-band:focus-visible .chart-hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--chart-series);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-area {
+  fill: var(--chart-series);
+  fill-opacity: 0.1;
+}
+
+/* The ring in the page colour keeps the marker readable where it sits on the line. */
+.chart-dot {
+  fill: var(--chart-series);
+  stroke: var(--background);
+  stroke-width: 2;
+}
+
+.chart-tooltip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 10px));
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.14);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chart-tooltip span {
+  color: var(--muted);
+}
+
+.chart-data {
+  font-size: 0.825rem;
+  color: var(--muted);
+}
+
+.chart-data summary {
+  cursor: pointer;
+  width: fit-content;
+}
+
+.chart-data table {
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-data th,
+.chart-data td {
+  padding: 0.15rem 1.25rem 0.15rem 0;
+  text-align: left;
+}
+
+.chart-data td:last-child,
+.chart-data th:last-child {
+  text-align: right;
+  padding-right: 0;
+}

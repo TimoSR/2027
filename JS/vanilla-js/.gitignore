@@ -1,0 +1,7 @@
+node_modules/
+
+# SQLite database created by the tasks module
+data/
+
+# Library build output
+dist/

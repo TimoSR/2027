@@ -1,0 +1,28 @@
+{
+  "name": "tsq",
+  "version": "0.1.0",
+  "description": "A small, typed take on jQuery for modern browsers. ES modules only.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "files": [
+    "src",
+    "dist",
+    "!src/**/*.test.ts",
+    "!src/testing"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "bun test"
+  }
+}

@@ -1,0 +1,69 @@
+<article class="card charts-card frame-wide">
+  <div class="card-header">
+    <div class="card-title">
+      <h3>Animated Charts</h3>
+      <span class="pill">Sample data</span>
+    </div>
+    <button data-reference="shuffleButton" class="button button-ghost button-small" type="button">
+      Shuffle data
+    </button>
+  </div>
+  <p class="card-description">
+    Plain SVG, with every transition driven by <code>anime.js</code>. The
+    numbers are made up; shuffle them to watch the charts move.
+  </p>
+
+  <div class="chart-grid">
+    <!-- data-scope: each figure is looked up on its own, so both can use the same data-reference names. -->
+    <figure data-reference="columns" data-scope class="chart">
+      <figcaption>
+        <span class="chart-title">Visits by weekday</span>
+        <strong data-reference="headline" class="chart-headline">0</strong>
+        <span class="muted">thousand visits this week</span>
+      </figcaption>
+      <div class="chart-plot">
+        <svg
+          data-reference="svg"
+          viewBox="0 0 360 200"
+          role="group"
+          aria-label="Visits by weekday. Tab through the columns to read values."
+        >
+          <g data-reference="grid"></g>
+          <g data-reference="marks"></g>
+          <g data-reference="axis"></g>
+        </svg>
+        <div data-reference="tooltip" class="chart-tooltip" hidden>
+          <strong data-reference="tooltipValue"></strong>
+          <span data-reference="tooltipLabel"></span>
+        </div>
+      </div>
+      <details class="chart-data">
+        <summary>Data table</summary>
+        <table data-reference="table"></table>
+      </details>
+    </figure>
+
+    <figure data-reference="line" data-scope class="chart">
+      <figcaption>
+        <span class="chart-title">Sign-ups per month</span>
+        <strong data-reference="headline" class="chart-headline">0</strong>
+        <span class="muted">new accounts this year</span>
+      </figcaption>
+      <div class="chart-plot">
+        <svg data-reference="svg" viewBox="0 0 360 200" role="img" tabindex="0">
+          <g data-reference="grid"></g>
+          <g data-reference="marks"></g>
+          <g data-reference="axis"></g>
+        </svg>
+        <div data-reference="tooltip" class="chart-tooltip" hidden>
+          <strong data-reference="tooltipValue"></strong>
+          <span data-reference="tooltipLabel"></span>
+        </div>
+      </div>
+      <details class="chart-data">
+        <summary>Data table</summary>
+        <table data-reference="table"></table>
+      </details>
+    </figure>
+  </div>
+</article>

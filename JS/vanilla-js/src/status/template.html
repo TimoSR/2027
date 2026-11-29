@@ -1,0 +1,46 @@
+<article class="card">
+  <div class="card-header">
+    <div class="card-title">
+      <h3>Bun Server Status</h3>
+      <span data-reference="pill" class="pill" data-state="loading" role="status">Checking…</span>
+    </div>
+    <button data-reference="refreshButton" class="button button-ghost button-small" type="button">
+      Refresh
+    </button>
+  </div>
+  <p class="card-description">Live JSON response from <code>GET /api/status</code>.</p>
+
+  <!-- The four numbers that change, large enough to read at a glance. -->
+  <dl class="metrics">
+    <div class="metric">
+      <dt>Uptime</dt>
+      <dd data-reference="uptime">—</dd>
+    </div>
+    <div class="metric">
+      <dt>Response time</dt>
+      <dd data-reference="latency">—</dd>
+    </div>
+    <div class="metric">
+      <dt>Memory</dt>
+      <dd data-reference="memory">—</dd>
+    </div>
+    <div class="metric">
+      <dt>Status requests</dt>
+      <dd data-reference="requests">—</dd>
+    </div>
+  </dl>
+
+  <!-- Facts that never change while the server runs, kept small. -->
+  <dl class="status-details">
+    <div>
+      <dt>Runtime</dt>
+      <dd data-reference="runtime">—</dd>
+    </div>
+    <div>
+      <dt>Platform</dt>
+      <dd data-reference="platform">—</dd>
+    </div>
+  </dl>
+
+  <p data-reference="updated" class="muted status-updated">Refreshes every 5 seconds.</p>
+</article>

@@ -1,0 +1,10 @@
+[package]
+name = "toolkit"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[lints.clippy]
+# Functions end with an explicit `return`, so do not flag it as needless.
+needless_return = "allow"

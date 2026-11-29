@@ -1,0 +1,54 @@
+/* The count is the point of this card, so it gets the room: centred, and as large as a headline. */
+.counter-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding-block: 2rem 1rem;
+}
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.counter-value {
+  min-width: 2.5ch;
+  font-size: clamp(4rem, 9vw, 6.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Set from index.ts once the number is too long to fit at headline size. */
+.counter-value.is-long {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.button-round {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.counter-reset-row {
+  min-height: 1.5rem;
+}
+
+.counter-reset-row .button-link {
+  font-size: 0.925rem;
+}
+
+.hint {
+  font-size: 0.825rem;
+  text-align: center;
+}

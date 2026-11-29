@@ -1,0 +1,31 @@
+<article class="card motion-card frame-wide">
+  <h3>Motion</h3>
+  <p class="card-description">
+    Two building blocks from <code>anime.js</code>: staggered delays across a
+    grid, and easing functions side by side.
+  </p>
+
+  <div class="motion-examples">
+    <section class="motion-example">
+      <div class="card-header">
+        <h4>Stagger</h4>
+        <button data-reference="rippleButton" class="button button-ghost button-small" type="button">
+          Replay
+        </button>
+      </div>
+      <div data-reference="dotGrid" class="dot-grid" aria-hidden="true"></div>
+      <p class="muted hint">Press any dot to start a ripple from it.</p>
+    </section>
+
+    <section class="motion-example">
+      <div class="card-header">
+        <h4>Easing</h4>
+        <button data-reference="raceButton" class="button button-ghost button-small" type="button">
+          Play
+        </button>
+      </div>
+      <ul data-reference="tracks" class="tracks"></ul>
+      <p class="muted hint">Same distance, same start, four different curves.</p>
+    </section>
+  </div>
+</article>

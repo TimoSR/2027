@@ -1,0 +1,291 @@
+/* What the koi are painted with. pond.ts reads these, so each theme can have its own. */
+:root {
+  --koi-white: #ffffff;
+  --koi-orange: #f26a1b;
+  --koi-red: #d9480f;
+  --koi-gold: #e8a400;
+  --koi-fin: #9c9ca8;
+  --koi-eye: #18181b;
+  --koi-water: #6b7f99;
+  --koi-shadow: #3b3b46;
+}
+
+[data-theme="dark"] {
+  --koi-white: #f4f1ea;
+  --koi-orange: #f47a2a;
+  --koi-red: #e2531a;
+  --koi-gold: #f2b632;
+  --koi-fin: #7d8494;
+  --koi-eye: #0b1120;
+  --koi-water: #7f9ed6;
+  --koi-shadow: #000000;
+}
+
+/*
+ * A fixed canvas behind the whole page. The negative z-index puts it above the page colour but
+ * below all content, so nothing on the page needs to know it is there.
+ */
+.aquarium {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/*
+ * The koi pond's faint grid is drawn here rather than on the canvas, because it never changes.
+ * --cell-size is set from pond.ts, so the lines always match the cells the koi are made of.
+ */
+.aquarium-koi,
+.aquarium-koi-two {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--text) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text) 6%, transparent) 1px, transparent 1px);
+  background-size: var(--cell-size, 9px) var(--cell-size, 9px);
+}
+
+/*
+ * The ASCII scenes are detailed, and their subjects pass behind the middle of the page, so
+ * in the dark theme the page cells let a little more of them through. The light theme keeps
+ * its cells as they are: dark water under light, see-through cells would turn them a muddy grey.
+ */
+[data-theme="dark"][data-background="deep-sea"] .page-frame > *,
+[data-theme="dark"][data-background="jellyfish-stream"] .page-frame > *,
+[data-theme="dark"][data-background="butterfly-meadow"] .page-frame > *,
+[data-theme="dark"][data-background="ascii-koi"] .page-frame > * {
+  background: color-mix(in srgb, var(--background) 86%, transparent);
+}
+
+.background-picker {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 2;
+}
+
+.background-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+}
+
+.background-button:hover {
+  background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+
+.background-caret {
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+
+.background-button[aria-expanded="true"] .background-caret {
+  transform: rotate(180deg);
+}
+
+/* Opens upwards: anchored to the top edge of the button, growing away from the corner. */
+.background-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  min-width: 100%;
+  list-style: none;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.22);
+}
+
+.background-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.background-option:hover {
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+/* A dot marks the background in use, so the choice does not rely on colour alone. */
+.background-option::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--muted);
+}
+
+.background-option[aria-checked="true"] {
+  font-weight: 600;
+}
+
+.background-option[aria-checked="true"]::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+/* The pixel-block butterfly stream: near-black, with the empty grid just visible. */
+.aquarium-butterfly-stream {
+  background-color: #07070a;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: var(--cell-size, 7px) var(--cell-size, 7px);
+}
+
+[data-theme="dark"][data-background="butterfly-stream"] .page-frame > * {
+  background: color-mix(in srgb, var(--background) 86%, transparent);
+}
+
+/*
+ * The Tweaks panel of the butterfly stream. It has its own dark colours in both themes,
+ * because it belongs to the dark scene behind it and not to the page.
+ */
+.tweaks {
+  position: fixed;
+  top: 5rem;
+  right: 1.25rem;
+  bottom: 5rem;
+  z-index: 3;
+  width: 16.5rem;
+  overflow-y: auto;
+  padding: 0.85rem 1rem 1rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 14px;
+  background: rgb(18 18 24 / 0.82);
+  backdrop-filter: blur(14px);
+  color: #f1f1f5;
+  font-size: 0.8rem;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.4);
+}
+
+.tweaks-header {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.tweaks-header strong {
+  flex: 1;
+  font-size: 0.95rem;
+}
+
+.tweaks-button {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tweaks-button:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.tweaks-section {
+  margin: 0.9rem 0 0.35rem;
+  color: #9a9aa8;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* Label on the left, value on the right, and the slider on a line of its own underneath. */
+.tweaks-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 0.5rem;
+  padding: 0.3rem 0;
+}
+
+.tweaks-label {
+  cursor: default;
+  user-select: none;
+}
+
+.tweaks-value {
+  color: #9a9aa8;
+  font-variant-numeric: tabular-nums;
+}
+
+.tweaks-row input[type="range"] {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  margin: 0.35rem 0;
+  border-radius: 2px;
+  background: linear-gradient(to right, #3d7bff var(--fill, 50%), #3a3b46 var(--fill, 50%));
+  cursor: pointer;
+}
+
+.tweaks-row input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+}
+
+.tweaks-row input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+}
+
+/* A toggle keeps its switch on the same line, in place of the number. */
+.tweaks-toggle {
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+}
+
+.tweaks-toggle input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #3d7bff;
+  cursor: pointer;
+}
+
+/* The one-sentence explanation, shown while the pointer is over a row. */
+.tweaks-row:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 0.1rem);
+  left: 0;
+  z-index: 1;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 7px;
+  background: #23232c;
+  color: #e7e7ee;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  pointer-events: none;
+}
